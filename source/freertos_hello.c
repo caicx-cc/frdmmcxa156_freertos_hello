@@ -18,6 +18,13 @@
 #include "board.h"
 #include "app.h"
 
+#include "peripherals.h"
+#include "pin_mux.h"
+
+#define MODULE_NAME "main"
+#define LOG_FILTER_LEVEL LOG_LEVEL_DEBUG
+#include "log.h"
+
 /*******************************************************************************
  * Definitions
  ******************************************************************************/
@@ -38,6 +45,8 @@ int main(void)
 {
     /* Init board hardware. */
     BOARD_InitHardware();
+    BOARD_InitBootPeripherals();
+
     if (xTaskCreate(hello_task, "Hello_task", configMINIMAL_STACK_SIZE + 100, NULL, hello_task_PRIORITY, NULL) !=
         pdPASS)
     {
@@ -55,9 +64,18 @@ int main(void)
  */
 static void hello_task(void *pvParameters)
 {
+    __INFO("Hello world");
+    
+    for (;;)
+    {
+        GPIO_PortToggle(BOARD_INITPINS_LED_R_GPIO, BOARD_INITPINS_LED_R_GPIO_PIN_MASK);
+        vTaskDelay(pdMS_TO_TICKS(500));
+    }
+#if 0
     for (;;)
     {
         PRINTF("Hello world.\r\n");
         vTaskSuspend(NULL);
     }
+#endif
 }
