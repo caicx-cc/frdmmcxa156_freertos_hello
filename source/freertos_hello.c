@@ -35,6 +35,8 @@
  ******************************************************************************/
 static void hello_task(void *pvParameters);
 
+extern void appInit(void);
+
 /*******************************************************************************
  * Code
  ******************************************************************************/
@@ -47,6 +49,8 @@ int main(void)
     BOARD_InitHardware();
     BOARD_InitBootPeripherals();
 
+    appInit();
+
     if (xTaskCreate(hello_task, "Hello_task", configMINIMAL_STACK_SIZE + 100, NULL, hello_task_PRIORITY, NULL) !=
         pdPASS)
     {
@@ -54,6 +58,7 @@ int main(void)
         while (1)
             ;
     }
+
     vTaskStartScheduler();
     for (;;)
         ;

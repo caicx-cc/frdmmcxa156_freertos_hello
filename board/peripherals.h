@@ -7,6 +7,41 @@
 #define _PERIPHERALS_H_
 
 /***********************************************************************************************************************
+ * Included files
+ **********************************************************************************************************************/
+#include "fsl_common.h"
+#include "fsl_ctimer.h"
+#include "fsl_clock.h"
+
+#if defined(__cplusplus)
+extern "C" {
+#endif /* __cplusplus */
+
+/***********************************************************************************************************************
+ * Definitions
+ **********************************************************************************************************************/
+/* Definitions for BOARD_InitPeripherals functional group */
+/* Definition of peripheral ID */
+#define CTIMER1_PERIPHERAL CTIMER1
+/* Timer tick frequency in Hz (input frequency of the timer) */
+#define CTIMER1_TICK_FREQ 4000000UL
+/* Timer tick period in ns (input period of the timer) */
+#define CTIMER1_TICK_PERIOD 250UL
+/* Definition of PWM period channel. */
+#define CTIMER1_PWM_PERIOD_CH kCTIMER_Match_0
+/* Definition of PWM period */
+#define CTIMER1_PWM_PERIOD 199999
+/* Definition of channel 3 ID */
+#define CTIMER1_PWM_3_CHANNEL kCTIMER_Match_3
+/* Definition of channel 3 duty */
+#define CTIMER1_PWM_3_DUTY 20000
+
+/***********************************************************************************************************************
+ * Global variables
+ **********************************************************************************************************************/
+extern const ctimer_config_t CTIMER1_config;
+
+/***********************************************************************************************************************
  * Initialization functions
  **********************************************************************************************************************/
 
@@ -16,5 +51,9 @@ void BOARD_InitPeripherals(void);
  * BOARD_InitBootPeripherals function
  **********************************************************************************************************************/
 void BOARD_InitBootPeripherals(void);
+
+#if defined(__cplusplus)
+}
+#endif
 
 #endif /* _PERIPHERALS_H_ */

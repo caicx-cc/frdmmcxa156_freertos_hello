@@ -427,6 +427,7 @@ outputs:
 - {id: CLK_1M_clock.outFreq, value: 1 MHz}
 - {id: CLK_48M_clock.outFreq, value: 48 MHz}
 - {id: CPU_clock.outFreq, value: 96 MHz}
+- {id: CTIMER1_clock.outFreq, value: 24 MHz}
 - {id: FRO_12M_clock.outFreq, value: 12 MHz}
 - {id: FRO_HF_DIV_clock.outFreq, value: 96 MHz}
 - {id: FRO_HF_clock.outFreq, value: 96 MHz}
@@ -439,6 +440,9 @@ outputs:
 settings:
 - {id: VDD_CORE, value: voltage_1v1}
 - {id: CLKOUTDIV_HALT, value: Enable}
+- {id: CTIMER1CLKDIV_HALT, value: Enable}
+- {id: MRCC.CTIMER1CLKDIV.scale, value: '4'}
+- {id: MRCC.CTIMER1CLKSEL.sel, value: SCG.FRO_HF}
 - {id: MRCC.FREQMEREFCLKSEL.sel, value: MRCC.aoi0_out0}
 - {id: MRCC.FREQMETARGETCLKSEL.sel, value: MRCC.aoi0_out0}
 - {id: MRCC.FROHFDIV.scale, value: '1', locked: true}
@@ -505,9 +509,11 @@ void BOARD_BootClockFRO96M(void)
 
     /*!< Set up clock selectors - Attach clocks to the peripheries */
     CLOCK_AttachClk(kCPU_CLK_to_TRACE);                    /* !< Switch TRACE to CPU_CLK */
+    CLOCK_AttachClk(kFRO_HF_to_CTIMER1);                   /* !< Switch CTIMER1 to FRO_HF */
 
     /*!< Set up dividers */
     CLOCK_SetClockDiv(kCLOCK_DivTRACE, 1U);                /* !< Set TRACECLKDIV divider to value 1 */
+    CLOCK_SetClockDiv(kCLOCK_DivCTIMER1, 4U);              /* !< Set CTIMER1CLKDIV divider to value 4 */
     CLOCK_SetClockDiv(kCLOCK_DivWWDT0, 1U);                /* !< Set WWDT0CLKDIV divider to value 1 */
 
     /* Set SystemCoreClock variable */

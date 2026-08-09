@@ -42,6 +42,30 @@ void BOARD_InitBootPins(void);
 #define BOARD_INITPINS_LED_R_PIN_MASK (1U << 12U)      /*!<@brief PORT pin mask */
                                                        /* @} */
 
+/*! @name PORT3_13 (number 62), LED_G
+  @{ */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITPINS_LED_G_PORT PORT3                /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITPINS_LED_G_PIN 13U                   /*!<@brief PORT pin number */
+#define BOARD_INITPINS_LED_G_PIN_MASK (1U << 13U)      /*!<@brief PORT pin mask */
+                                                       /* @} */
+
+/*! @name PORT3_0 (number 73), LED_B
+  @{ */
+
+/* Symbols to be used with GPIO driver */
+#define BOARD_INITPINS_LED_B_GPIO GPIO3               /*!<@brief GPIO peripheral base pointer */
+#define BOARD_INITPINS_LED_B_INIT_GPIO_VALUE 0U       /*!<@brief GPIO output initial state */
+#define BOARD_INITPINS_LED_B_GPIO_PIN 0U              /*!<@brief GPIO pin number */
+#define BOARD_INITPINS_LED_B_GPIO_PIN_MASK (1U << 0U) /*!<@brief GPIO pin mask */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITPINS_LED_B_PORT PORT3               /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITPINS_LED_B_PIN 0U                   /*!<@brief PORT pin number */
+#define BOARD_INITPINS_LED_B_PIN_MASK (1U << 0U)      /*!<@brief PORT pin mask */
+                                                      /* @} */
+
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *
